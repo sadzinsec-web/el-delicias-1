@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EL Delícias</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:black;
+    color:white;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+    padding-bottom:140px;
+}
+
+h1{
+    color:white;
+    text-align:center;
+}
+
+h2{
+    color:#ff7a00;
+}
+
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    border-bottom:1px solid #222;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.item:hover{
+    background:#111;
+}
+
+.nome{
+    font-weight:bold;
+}
+
+.desc{
+    font-size:13px;
+    color:#aaa;
+}
+
+.preco{
+    color:#ff7a00;
+    font-weight:bold;
+}
+
+/* CARRINHO */
+
+.carrinho{
+position:fixed;
+left:0;
+bottom:0;
+width:100%;
+background:#111;
+padding:15px;
+border-top:2px solid #ff7a00;
+box-shadow:0 -5px 15px rgba(0,0,0,0.5);
+}
+
+.linhaCarrinho{
+display:flex;
+justify-content:space-between;
+margin:5px 0;
+font-size:14px;
+}
+
+.linhaCarrinho button{
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+.finalizar{
+background:#ff7a00;
+border:none;
+padding:12px;
+color:white;
+font-weight:bold;
+width:100%;
+margin-top:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🍔 EL DELÍCIAS</h1>
+
+<h2>Simples</h2>
+
+<div class="item" onclick="adicionar('Hambúrguer',7)">
+  <div>
+    <div class="nome">Hambúrguer</div>
+    <div class="desc">Salada, queijo, presunto e carne artesanal.</div>
+  </div>
+  <div class="preco">R$7</div>
+</div>
+
+<div class="item" onclick="adicionar('x-eggs',10)">
+  <div>
+    <div class="nome">x-eggs</div>
+    <div class="desc">Salada, queijo, presunto, carne artesanal e ovo.</div>
+  </div>
+  <div class="preco">R$10</div>
+</div>
+
+<div class="item" onclick="adicionar('x-calabresa',12)">
+  <div>
+    <div class="nome">x-calabresa</div>
+    <div class="desc">Salada, queijo, presunto, carne artesanal e calabresa.</div>
+  </div>
+  <div class="preco">R$12</div>
+</div>
+
+<div class="item" onclick="adicionar('x-bacon',12)">
+  <div>
+    <div class="nome">x-bacon</div>
+    <div class="desc">Salada, queijo, presunto, carne artesanal e bacon</div>
+  </div>
+  <div class="preco">R$12</div>
+</div>
+
+<div class="item" onclick="adicionar('x-nuggets',13)">
+  <div>
+    <div class="nome">x-nuggets</div>
+    <div class="desc">Salada, queijo, presunto e nugetts</div>
+  </div>
+  <div class="preco">R$13</div>
+</div>
+
+<h2>Combos</h2>
+
+<div class="item" onclick="adicionar('Combo 1',25)">
+<div class="nome">Combo 1 — 2 Hambúrguer + Batata</div>
+<div class="preco">R$25</div>
+</div>
+
+<div class="item" onclick="adicionar('Combo 2',30)">
+<div class="nome">Combo 2 — 3 Hambúrguer + Batata</div>
+<div class="preco">R$30</div>
+</div>
+
+<div class="item" onclick="adicionar('Combo 3',35)">
+<div class="nome">Combo 3 — 4 Hambúrguer + Batata</div>
+<div class="preco">R$35</div>
+</div>
+
+<h2>Bebidas</h2>
+
+<div class="item" onclick="adicionar('Coca-Cola 350ml',6)">
+<div class="nome">Coca-Cola 350ml</div>
+<div class="preco">R$6</div>
+</div>
+<div class="item" onclick="adicionar('suco de frutas 350ml',6)">
+  <div class="nome">suco de frutas</div>
+  <div class="preco">R$6</div>
+</div>
+
+<h2>Fritas</h2>
+
+<div class="item" onclick="adicionar('Batata Frita Normal',10)">
+<div class="nome">Batata Frita Normal</div>
+<div class="preco">R$10</div>
+</div>
+
+<div class="item" onclick="adicionar('Batata + Calabresa',15)">
+<div class="nome">Batata + Calabresa</div>
+<div class="preco">R$15</div>
+</div>
+
+<div class="item" onclick="adicionar('Batata + Bacon',15)">
+<div class="nome">Batata + Bacon</div>
+<div class="preco">R$15</div>
+</div>
+
+<div class="item" onclick="adicionar('Batata Completa',20)">
+<div class="nome">Batata Completa</div>
+<div class="preco">R$20</div>
+</div>
+
+</div>
+
+<!-- CARRINHO -->
+<div class="carrinho">
+
+<h3>🛒 Seu Pedido</h3>
+
+<div id="listaCarrinho"></div>
+
+<h4 id="total">Total: R$0</h4>
+
+<button class="finalizar" onclick="enviarPedido()">Finalizar Pedido</button>
+
+</div>
+
+<script>
+
+let numero = "5591985683041"; // TROQUE PELO WHATSAPP
+let carrinho = [];
+
+function adicionar(nome, preco){
+    carrinho.push({nome, preco});
+    atualizarCarrinho();
+}
+
+function remover(index){
+    carrinho.splice(index,1);
+    atualizarCarrinho();
+}
+
+function atualizarCarrinho(){
+
+    let lista = document.getElementById("listaCarrinho");
+    let totalEl = document.getElementById("total");
+
+    lista.innerHTML = "";
+    let total = 0;
+
+    carrinho.forEach((item,i)=>{
+        total += item.preco;
+
+        lista.innerHTML += `
+        <div class="linhaCarrinho">
+            ${item.nome} - R$${item.preco}
+            <button onclick="remover(${i})">X</button>
+        </div>`;
+    });
+
+    totalEl.innerText = "Total: R$" + total;
+}
+
+function enviarPedido(){
+
+    if(carrinho.length === 0){
+        alert("Carrinho vazio!");
+        return;
+    }
+
+    let mensagem = "Olá, quero fazer um pedido:%0A%0A";
+    let total = 0;
+
+    carrinho.forEach(item=>{
+        mensagem += `• ${item.nome} - R$${item.preco}%0A`;
+        total += item.preco;
+    });
+
+    mensagem += `%0ATotal: R$${total}`;
+
+    window.open(`https://wa.me/${numero}?text=${mensagem}`,"_blank");
+}
+
+</script>
+
+</body>
+</html>
